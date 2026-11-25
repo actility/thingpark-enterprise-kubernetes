@@ -208,13 +208,17 @@ global:
   #     issuer: "letsencrypt"
   #     acmeEmail: foo@example.com
   #     # acmeSolvers:
-  #     # - http01:
-  #     #     ingress:
-  #     #       class: nginx-tpe
-  #             podTemplate:
-  #               spec:
-  #                 imagePullSecrets:
-  #                 - name: thingpark-image-pull-secret
+        # - http01:
+        #     gatewayHTTPRoute:
+        #       parentRefs:
+        #         - group: gateway.networking.k8s.io
+        #           kind: Gateway
+        #           name: tpe-gateway
+        #           # namespace: thingpark-enterprise
+        #       podTemplate:
+        #         spec:
+        #           imagePullSecrets:
+        #             - name: thingpark-image-pull-secret
   #     ## Root certificate of authority that have issued server certiticate
   #     caCertificate: | 
   #       -----BEGIN PRIVATE KEY-----
@@ -347,76 +351,6 @@ global:
 #       gui:
 #         annotations:
 #           cert-manager.io/issuer: "letsencrypt-prod"
-
-### INBOUND: FLOW & DNS ###
-# Deprecated: Configure ingress-nginx controller for DNS and Inbound base station flows
-ingress-nginx:
-  enabled: true # Set to false for new deployment to deploy Istio Gateway only
-  imagePullSecrets: 
-    - name: "thingpark-image-pull-secret"
-# MANDATORY: configure ingress for inbound base stations:
-# <namespace> MUST be replaced by your deployment namespace
-  tcp:
-    # Support ssh inbound
-    2022: <namespace>/support-inbound:22
-    # LRC tls inbounds
-    3001: <namespace>/lrc-proxy:3001
-    3101: <namespace>/lrc-proxy:3101
-    # LRC sftp tls inbound
-    3002: <namespace>/lrc-proxy:3002
-    # Uncomment to expose Basics Station LNS endpoint
-    # 4443: <namespace>/lrc-proxy-lns:8443
-  controller:
-    addHeaders:
-      X-Content-Type-Options: nosniff
-      X-Frame-Options: SAMEORIGIN
-      Referer-Policy: strict-origin-when-cross-origin
-      Content-Security-Policy: >-
-        default-src 'self';
-        style-src 'self' 'unsafe-inline';
-        img-src 'self' data: blob:;
-        script-src 'self' 'unsafe-inline' 'unsafe-eval';
-        font-src 'self' data:;
-        frame-src 'self'
-        frame-ancestors 'self';
-        connect-src 'self';
-      # Content-Security-Policy Header to use when Google Map service is configured
-      # Content-Security-Policy: >-
-      #   default-src 'self';
-      #   style-src 'self' 'unsafe-inline';
-      #   img-src 'self' data: blob: https://maps.gstatic.com https://maps.googleapis.com;
-      #   script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://www.gstatic.com https://maps.googleapis.com;
-      #   font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com;
-      #   frame-src 'self' https://www.google.com;
-      #   frame-ancestors 'self';
-      #   connect-src 'self' https://www.google.com https://maps.googleapis.com https://places.googleapis.com;
-      # Content-Security-Policy Header to use when Open Street Map service is configured
-      # Content-Security-Policy: >-
-      #   default-src 'self';
-      #   style-src 'self' 'unsafe-inline';
-      #   img-src 'self' data: blob: https://tile.openstreetmap.org https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org https://data.geopf.fr;
-      #   script-src 'self' 'unsafe-inline' 'unsafe-eval';
-      #   font-src 'self' data:;
-      #   frame-src 'self';
-      #   frame-ancestors 'self';
-      #   connect-src 'self' https://nominatim.openstreetmap.org;
-    # image:
-    #   registry: "<private-registry>"
-    # admissionWebhooks:
-    #   patch:
-    #     image:
-    #       registry: "<private-registry>"
-# OPTIONAL: DNS dynamic provisioning
-## OPTION1: AZURE controller configuration to attach DNS to loadbalancer 
-## dnsHostname should be composed of Azure DNS alias followed by Azure region domain name (i.e. thingpark-enterprise.westeurope.cloudapp.azure.com)
-    # service:
-    #   annotations:
-    #     service.beta.kubernetes.io/azure-dns-label-name: thingpark-enterprise
-## OPTION2: AMAZON Route 53 subdomain using external-dns controller
-## Use a comma list to use optional dashboard : external-dns.alpha.kubernetes.io/hostname: enterprise.mycompany.org,dashboard.mycompany.org
-    # service:
-    #   annotations:
-    #     external-dns.alpha.kubernetes.io/hostname: *dnsHostname
 
 ### ISOLATION CONFIGURATION ###
 # Once your cluster use a networking plugin which supports NetworkPolicy, you can start to filter thingpark workloads ingress. 
