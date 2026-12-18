@@ -43,11 +43,11 @@ repository.thingpark.com/thingpark-kubernetes/twa-admin:18.16.2-1
 repository.thingpark.com/thingpark-kubernetes/twa-alarm-notif:3.14.2-1
 repository.thingpark.com/thingpark-kubernetes/twa-as:1.0.0-1
 repository.thingpark.com/thingpark-kubernetes/twa-dev:11.18.6
-repository.thingpark.com/thingpark-kubernetes/twa-mongo:19.56.3-2
+repository.thingpark.com/thingpark-kubernetes/twa-mongo:19.56.3-3
 repository.thingpark.com/thingpark-kubernetes/twa-pum:19.56.3
 repository.thingpark.com/thingpark-kubernetes/twa-ran:10.8.1
-repository.thingpark.com/thingpark-kubernetes/twa-scripts:19.56.3-2
-repository.thingpark.com/thingpark-kubernetes/twa-sql:19.56.3-2
+repository.thingpark.com/thingpark-kubernetes/twa-scripts:19.56.3-3
+repository.thingpark.com/thingpark-kubernetes/twa-sql:19.56.3-3
 repository.thingpark.com/thingpark-kubernetes/twa-task-res:6.6.3
 repository.thingpark.com/thingpark-kubernetes/ual-sql:5.2.1
 repository.thingpark.com/thingpark-kubernetes/wlogger:16.8.8
